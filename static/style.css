@@ -1,0 +1,60 @@
+/* Playful spatial theme */
+body {
+    background: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.task-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.task-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.task-card.completed {
+    opacity: 0.7;
+    background: #f0f0f0;
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.badge {
+    font-size: 0.85rem;
+}
+
+.btn-primary {
+    background: #667eea;
+    border-color: #667eea;
+}
+
+.btn-primary:hover {
+    background: #5a6fd6;
+    border-color: #5a6fd6;
+}
+
+/* Location color classes (used inline via Jinja) - we keep them as fallback */
+/* In the template we use style="border-left:5px solid {{ location_color(task.location) }}" */
+/* That function is defined in app.py as a Jinja filter */
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 1rem;
+    }
+}
