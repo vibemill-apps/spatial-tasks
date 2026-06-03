@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h2>Your Spatial Tasks</h2>
+        <p class="text-muted">Pin your to-dos to real-world locations!</p>
+    </div>
+    <div class="col-md-4">
+        <form method="GET" action="{{ url_for('index') }}" class="d-flex">
+            <select name="location" class="form-select me-2" onchange="this.form.submit()">
+                <option value="">All Locations</option>
+                {% for loc in locations %}
+                    <option value="{{ loc }}" {% if loc == current_filter %}selected{% endif %}>{{ loc }}</option>
+                {% endfor %}
+            </select>
+            {% if current_filter %}
+                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Clear</a>
+            {% endif %}
+        </form>
+    </div>
+</div>
+
+<!-- Add Task Form -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Add a Task</h5>
+        <form method="POST" action="{{ url_for('add_task') }}">
+            <div class="row g-3">
+                <div class="col-md-5">
+                    <input type="text" class="form-control" name="title" placeholder="What needs to be done?" required>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" class="form-control" name="location" placeholder="Location (e.g. Kitchen)" list="location-suggestions">
+                    <datalist id="location-suggestions">
+                        <option value="Kitchen">
+                        <option value="Bathroom">
+                        <option value="Desk">
+                        <option value="Living Room">
+                        <option value="Bedroom">
+                        <option value="Outside">
+                    </datalist>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" class="form-control" name="description" placeholder="Optional note">
+                </div>
+                <div class="col-md-1">
+                    <button type="submit" class="btn btn-primary w-100">+</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Task List -->
+{% if tasks %}
+    <div class="row">
+        {% for task in tasks %}
+            <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card task-card h-100 {% if task.completed %}completed{% endif %}" style="border-left: 5px solid {{ location_color(task.location) }};">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h5 class="card-title {% if task.completed %}text-decoration-line-through text-muted{% endif %}">
+                                {{ task.title }}
+                            </h5>
+                            <form method="POST" action="{{ url_for('toggle_task', task_id=task.id) }}" class="d-inline">
+                                <button type="submit" class="btn btn-sm {% if task.completed %}btn-success{% else %}btn-outline-secondary{% endif %}">
+                                    {% if task.completed %}✓{% else %}○{% endif %}
+                                </button>
+                            </form>
+                        </div>
+                        {% if task.description %}
+                            <p class="card-text text-muted small">{{ task.description }}</p>
+                        {% endif %}
+                        <p class="card-text">
+                            <span class="badge bg-light text-dark">📍 {{ task.location or 'No location' }}</span>
+                            <small class="text-muted ms-2">{{ task.created_at.strftime('%b %d') }}</small>
+                        </p>
+                        <form method="POST" action="{{ url_for('delete_task', task_id=task.id) }}" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this task?')">🗑️</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-5">
+        <p class="lead text-muted">No tasks yet. Add one above!</p>
+    </div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Simple helper to assign colors based on location (also defined in CSS for Jinja)
+</script>
+{% endblock %}
